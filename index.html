@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بنك الأسئلة العربية | تمكين</title>
+  <!-- Google Fonts (Cairo for Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0a0f1a;
+      color: #f0f3fa;
+      line-height: 1.6;
+      padding: 30px 20px;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      border-bottom: 1px solid #2a3346;
+      padding-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #c0b9dd, #a6d0fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .header h1 i {
+      margin-left: 15px;
+      color: #f4c28b;
+      -webkit-text-fill-color: initial; 
+      background: none; 
+      color: #f4c28b;
+    }
+
+    .platform-badge {
+      display: inline-block;
+      background-color: #232b3b;
+      padding: 8px 28px;
+      border-radius: 50px;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #ebd6b0;
+      border: 1px solid #3e4a5f;
+      box-shadow: 0 10px 20px -10px #00000080;
+    }
+
+    .platform-badge i {
+      margin-left: 12px;
+      color: #efb577;
+    }
+
+    .specialty-card {
+      background: #131b2b;
+      border-radius: 40px;
+      padding: 25px 35px;
+      margin: 40px 0 60px 0;
+      border-right: 8px solid #c39a5e;
+      box-shadow: 0 20px 35px -8px #000000;
+      backdrop-filter: blur(2px);
+      font-size: 1.25rem;
+    }
+
+    .specialty-card p {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #f2e7d3;
+    }
+
+    .specialty-card i {
+      color: #efb577;
+      margin-left: 15px;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      margin-top: 30px;
+      margin-bottom: 60px;
+    }
+
+    .stage-card {
+      background: #16202f;
+      border-radius: 48px;
+      padding: 30px 25px;
+      transition: all 0.25s ease;
+      border: 1px solid #30415a;
+      box-shadow: 0 25px 40px -15px #000000;
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-12px);
+      border-color: #b69455;
+      box-shadow: 0 30px 50px -15px #755f3a;
+    }
+
+    .stage-card.primary {
+      background: linear-gradient(145deg, #1c2b3f, #122231);
+      border-top: 6px solid #6fa3d9;
+    }
+    .stage-card.green {
+      background: linear-gradient(145deg, #1b332b, #0f2823);
+      border-top: 6px solid #6fcf97;
+    }
+    .stage-card.amber {
+      background: linear-gradient(145deg, #382e20, #2f2318);
+      border-top: 6px solid #e6b367;
+    }
+
+    .stage-icon {
+      font-size: 3.7rem;
+      margin-bottom: 15px;
+    }
+
+    .stage-card h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border-right: 5px solid #cbae7a;
+      padding-right: 20px;
+    }
+
+    .topics-list {
+      list-style: none;
+      margin-top: 15px;
+      flex-grow: 1;
+    }
+
+    .topics-list li {
+      padding: 10px 15px;
+      margin: 8px 0;
+      background: #1f3145;
+      border-radius: 40px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      transition: 0.1s;
+      font-size: 1.1rem;
+      color: #e0e7f5;
+      border-right: 4px solid #4a6180;
+      cursor: pointer;
+    }
+
+    .topics-list li:hover {
+      background: #2c405c;
+      border-right-color: #efb577;
+      transform: translateX(-5px);
+    }
+
+    .topics-list li i {
+      margin-left: 15px;
+      width: 26px;
+      color: #efb577;
+      font-size: 1.3rem;
+    }
+
+    .university-section {
+      margin: 70px 0 40px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 80%;
+      height: 4px;
+      background: linear-gradient(90deg, #c7a05b, transparent);
+    }
+
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .uni-card {
+      background: #101a28;
+      border-radius: 30px;
+      padding: 25px 20px;
+      border: 1px solid #394f6b;
+      transition: 0.15s;
+      box-shadow: 0 13px 27px -5px #00000070;
+    }
+
+    .uni-card:hover {
+      background: #142233;
+      border-color: #ac8f5a;
+    }
+
+    .uni-card i {
+      font-size: 2.5rem;
+      color: #dbaa70;
+      margin-bottom: 15px;
+    }
+
+    .uni-card h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #f3d9b5;
+      border-bottom: 2px dashed #4f6585;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+
+    .uni-card p {
+      color: #b7c3d9;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .question-badge {
+      background-color: #253443;
+      border-radius: 50px;
+      display: inline-block;
+      padding: 5px 20px;
+      color: #ebc38d;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid #6a6352;
+    }
+
+    .branch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 10px;
+    }
+    .branch-tag {
+      background: #2e3f55;
+      padding: 4px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e3caa5;
+      border: 1px solid #6e7f96;
+    }
+
+    .simple-footer {
+      text-align: center;
+      margin-top: 90px;
+      padding-top: 25px;
+      border-top: 1px solid #253040;
+      color: #7f8c9f;
+      font-size: 1rem;
+    }
+    .simple-footer i {
+      color: #b69455;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 2.2rem; }
+      .platform-badge { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- الهيدر: العنوان فقط -->
+  <div class="header">
+    <h1><i class="fas fa-landmark"></i> بنك الأسئلة العربية <i class="fas fa-archive"></i></h1>
+    <div class="platform-badge">
+      <i class="fas fa-dove"></i> منصة تمكين · للمناهج العربيه
+    </div>
+  </div>
+
+  <!-- بطاقة التخصص -->
+  <div class="specialty-card">
+    <p>
+      <i class="fas fa-gem"></i> 
+      منصه متخصصه في بنوك الأسئلة للمناهج العربية — مادة اللغة العربية  <br>
+      <span style="font-size: 1.2rem; color: #b9cbee;">مواضيع معتمدة على الجامعات العربية في النحو، البلاغة، الأدب، الصرف، النقد...</span>
+    </p>
+  </div>
+
+  <!-- المراحل -->
+  <div class="stages-grid">
+    <!-- المرحلة الابتدائية -->
+    <div class="stage-card green">
+      <div class="stage-icon"><i class="fas fa-pencil-alt" style="color: #95d6a4;"></i></div>
+      <h2>المرحلة الابتدائية</h2>
+      <ul class="topics-list">
+        <li onclick="window.open('https://qahayman-blip.github.io/ebtedaa/', '_blank')"><i class="fas fa-book-open"></i> القراءة والمفردات</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/ekkkhg/', '_blank')"><i class="fas fa-genderless"></i> الإملاء والخط</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/qaaaaa/', '_blank')"><i class="fas fa-smile"></i> قواعد بسيطة (نحو)</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/anasheeegd/', '_blank')"><i class="fas fa-leaf"></i> أناشيد وفهم نصوص</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/bostan2/', '_blank')"><i class="fas fa-tasks"></i> أسئلة تفاعلية للمبتدئين</li>
+      </ul>
+      <div style="margin-top: 20px; color: #f0e0c4;"><i class="fas fa-star"></i> أكثر من ٤٠٠ سؤال</div>
+    </div>
+
+    <!-- المرحلة المتوسطة (مع الروابط الجديدة) -->
+    <div class="stage-card primary">
+      <div class="stage-icon"><i class="fas fa-layer-group" style="color: #7db9e8;"></i></div>
+      <h2>المرحلة المتوسطة</h2>
+      <ul class="topics-list">
+        <!-- النحو التطبيقي -->
+        <li onclick="window.open('https://qahayman-blip.github.io/ebtedaa22/', '_blank')">
+          <i class="fas fa-hashtag"></i> النحو التطبيقي
+        </li>
+        <!-- البلاغة المبسطة -->
+        <li onclick="window.open('https://qahayman-blip.github.io/balllaa/', '_blank')">
+          <i class="fas fa-pen-fancy"></i> البلاغة المبسطة
+        </li>
+        <!-- الإملاء (املاء) -->
+        <li onclick="window.open('https://qahayman-blip.github.io/hmlllan/', '_blank')">
+          <i class="fas fa-spell-check"></i> الإملاء
+        </li>
+        <!-- الميزان الصرفي -->
+        <li onclick="window.open('https://qahayman-blip.github.io/meezan/', '_blank')">
+          <i class="fas fa-dna"></i> الميزان الصرفي
+        </li>
+        <!-- نصوص أدبية وتحليلها (نصوص ادبيه) -->
+        <li onclick="window.open('https://qahayman-blip.github.io/nossss/', '_blank')">
+          <i class="fas fa-scroll"></i> نصوص أدبية وتحليلها
+        </li>
+      </ul>
+      <div style="margin-top: 20px; color: #f0e0c4;"><i class="fas fa-star"></i> أكثر من ٦٥٠ سؤال</div>
+    </div>
+
+    <!-- المرحلة الثانوية (الروابط المطلوبة) -->
+    <div class="stage-card amber">
+      <div class="stage-icon"><i class="fas fa-graduation-cap" style="color: #f0c48b;"></i></div>
+      <h2>المرحلة الثانوية</h2>
+      <ul class="topics-list">
+        <li onclick="window.open('https://qahayman-blip.github.io/cvcvcv/', '_blank')"><i class="fas fa-balance-scale"></i> النحو الشامل (جامعي)</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/tareeek/', '_blank')"><i class="fas fa-feather-alt"></i> البلاغة والبديع</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/bbbbb/', '_blank')"><i class="fas fa-history"></i> تاريخ الأدب العربي</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/ooooo/', '_blank')"><i class="fas fa-weights"></i> العروض والقوافي</li>
+        <li onclick="window.open('https://qahayman-blip.github.io/xcdf/', '_blank')"><i class="fas fa-microphone-alt"></i> النقد الأدبي</li>
+      </ul>
+      <div style="margin-top: 20px; color: #f0e0c4;"><i class="fas fa-star"></i> أكثر من ٩٠٠ سؤال</div>
+    </div>
+  </div>
+
+  <!-- المحتوى الجامعي -->
+  <div class="university-section">
+    <h2 class="section-title"><i class="fas fa-university" style="margin-left: 15px;"></i> بنوك أسئلة جامعية (اللغة العربية)</h2>
+    <div class="uni-grid">
+      <div class="uni-card"><i class="fas fa-sitemap"></i><h3>النحو والصرف</h3><p>أسئلة في المرفوعات والمنصوبات، المجرورات، التوابع، الميزان الصرفي، الإعلال والإبدال ...</p><div class="branch-tags"><span class="branch-tag">نحو</span><span class="branch-tag">صرف</span><span class="branch-tag">إعراب</span></div><span class="question-badge"><i class="far fa-question-circle"></i> 420 سؤال</span></div>
+      <div class="uni-card"><i class="fas fa-brush"></i><h3>البلاغة والنقد</h3><p>بيان، بديع، معاني، تشبيه، استعارة، كناية، نقد أدبي ...</p><div class="branch-tags"><span class="branch-tag">بيان</span><span class="branch-tag">بديع</span><span class="branch-tag">نقد</span></div><span class="question-badge"><i class="far fa-question-circle"></i> 380 سؤال</span></div>
+      <div class="uni-card"><i class="fas fa-scroll"></i><h3>الأدب العربي</h3><p>أدب جاهلي، إسلامي، أموي، عباسي، أندلسي، حديث ...</p><div class="branch-tags"><span class="branch-tag">شعر</span><span class="branch-tag">نثر</span><span class="branch-tag">عصور</span></div><span class="question-badge"><i class="far fa-question-circle"></i> 650 سؤال</span></div>
+      <div class="uni-card"><i class="fas fa-music"></i><h3>العروض والقافية</h3><p>البحور الشعرية، الزحافات والعلل، التفعيلات، وزن القصيدة ...</p><div class="branch-tags"><span class="branch-tag">بحور</span><span class="branch-tag">تفعيلات</span><span class="branch-tag">قافية</span></div><span class="question-badge"><i class="far fa-question-circle"></i> 210 سؤال</span></div>
+      <div class="uni-card"><i class="fas fa-book"></i><h3>فقه اللغة والمعاجم</h3><p>المعاجم العربية، الألفاظ، المشترك اللفظي، الأضداد، الاشتقاق.</p><div class="branch-tags"><span class="branch-tag">معاجم</span><span class="branch-tag">مفردات</span></div><span class="question-badge"><i class="far fa-question-circle"></i> 195 سؤال</span></div>
+      <div class="uni-card"><i class="fas fa-quran"></i><h3>علوم القرآن واللغة</h3><p>إعجاز لغوي، غريب القرآن، إعراب القرآن، القراءات ...</p><div class="branch-tags"><span class="branch-tag">إعجاز</span><span class="branch-tag">غريب</span><span class="branch-tag">قراءات</span></div><span class="question-badge"><i class="far fa-question-circle"></i> 270 سؤال</span></div>
+    </div>
+  </div>
+
+  <!-- البنك الشامل -->
+  <div style="background: #101f2b; border-radius: 60px; padding: 40px; margin: 80px 0 30px; border: 1px solid #5d6f81;">
+    <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+      <i class="fas fa-layer-group" style="font-size: 4rem; color: #d9b382;"></i>
+      <div>
+        <h3 style="font-size: 2.2rem; color:#f5dbb1;">البنك الإلكتروني الشامل</h3>
+        <p style="font-size: 1.3rem;">يحتوي على أكثر من ٣٥٠٠ سؤال للمراحل: الابتدائي، المتوسط، الثانوي، بالإضافة إلى مستويات الجامعة في تخصص اللغة العربية. جميع الأسئلة وفق المناهج العربية.</p>
+      </div>
+    </div>
+    <div style="margin-top: 35px; display: flex; flex-wrap: wrap; gap: 10px 25px;">
+      <span><i class="fas fa-check-circle" style="color:#92b9d6;"></i> نحو جامعي شامل</span>
+      <span><i class="fas fa-check-circle" style="color:#92b9d6;"></i> صرف و أوزان</span>
+      <span><i class="fas fa-check-circle" style="color:#92b9d6;"></i> بلاغة و نقد</span>
+      <span><i class="fas fa-check-circle" style="color:#92b9d6;"></i> أدب و عروض</span>
+      <span><i class="fas fa-check-circle" style="color:#92b9d6;"></i> معاجم و فقه اللغة</span>
+    </div>
+  </div>
+
+  <!-- فوتر -->
+  <div class="simple-footer">
+    <i class="fas fa-copyright"></i> بنك الأسئلة العربية — منصة تمكين للمناهج العربيه  ·  جميع البطاقات ملونة وفق المراحل
+  </div>
+</div>
+</body>
+</html>
